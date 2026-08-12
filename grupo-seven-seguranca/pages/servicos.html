@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serviços | Grupo Seven Segurança</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, rgba(10,22,40,0.9) 0%, rgba(26,54,93,0.85) 100%), url('https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=1920&h=600&fit=crop') center/cover;
+            padding: 180px 0 100px;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .breadcrumb a {
+            color: var(--accent-color);
+        }
+
+        .services-page {
+            padding: 80px 0;
+        }
+
+        .service-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 100px;
+            padding: 60px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-detail:nth-child(even) {
+            direction: rtl;
+        }
+
+        .service-detail:nth-child(even) .service-detail-content {
+            direction: ltr;
+        }
+
+        .service-detail-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .service-detail-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .service-detail-icon i {
+            font-size: 32px;
+            color: var(--primary-color);
+        }
+
+        .service-detail-content h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .service-detail-content p {
+            font-size: 16px;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .service-features li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: var(--text-dark);
+        }
+
+        .service-features li i {
+            color: var(--accent-color);
+            font-size: 18px;
+        }
+
+        .service-pricing {
+            background: var(--off-white);
+            padding: 80px 0;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            padding: 50px 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--accent-color);
+        }
+
+        .pricing-card.featured {
+            background: var(--gradient-primary);
+            color: var(--white);
+        }
+
+        .pricing-card.featured .pricing-features li {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .pricing-card.featured .btn {
+            background: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        .pricing-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--accent-color);
+            color: var(--primary-color);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+        }
+
+        .pricing-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .pricing-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 30px;
+        }
+
+        .pricing-card.featured .pricing-price {
+            color: var(--white);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .pricing-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        @media (max-width: 1024px) {
+            .service-detail {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .service-detail:nth-child(even) {
+                direction: ltr;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 36px;
+            }
+
+            .service-detail {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../index.html" class="logo">
+                    <span class="logo-text">GRUPO<span class="highlight">SEVEN</span></span>
+                    <span class="logo-subtitle">SEGURANÇA</span>
+                </a>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../index.html" class="nav-link">Início</a></li>
+                    <li><a href="sobre.html" class="nav-link">A Empresa</a></li>
+                    <li><a href="servicos.html" class="nav-link active">Serviços</a></li>
+                    <li><a href="diferenciais.html" class="nav-link">Diferenciais</a></li>
+                    <li><a href="clientes.html" class="nav-link">Clientes</a></li>
+                    <li><a href="carreiras.html" class="nav-link">Carreiras</a></li>
+                    <li><a href="contato.html" class="nav-link">Contato</a></li>
+                </ul>
+
+                <div class="header-actions">
+                    <a href="contato.html" class="btn btn-primary">Fale Conosco</a>
+                    <button class="mobile-toggle" id="mobileToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Nossos Serviços</h1>
+            <div class="breadcrumb">
+                <a href="../index.html">Início</a>
+                <span>/</span>
+                <span>Serviços</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Details -->
+    <section class="services-page">
+        <div class="container">
+            <!-- Service 1 -->
+            <div class="service-detail">
+                <div class="service-detail-image">
+                    <img src="https://images.unsplash.com/photo-1582139329536-e7284fece509?w=600&h=400&fit=crop" alt="Segurança Patrimonial">
+                </div>
+                <div class="service-detail-content">
+                    <div class="service-detail-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h2>Segurança Patrimonial</h2>
+                    <p>Proteção completa para empresas, condomínios e residências com equipe especializada e protocolos rigorosos de segurança.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Vigilância armada e desarmada</li>
+                        <li><i class="fas fa-check-circle"></i> Controle de acesso rigoroso</li>
+                        <li><i class="fas fa-check-circle"></i> Rondas periódicas</li>
+                        <li><i class="fas fa-check-circle"></i> Plantão 24 horas</li>
+                        <li><i class="fas fa-check-circle"></i> Equipe altamente treinada</li>
+                    </ul>
+                    <a href="contato.html" class="btn btn-primary">Solicitar Orçamento</a>
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-detail">
+                <div class="service-detail-image">
+                    <img src="https://images.unsplash.com/photo-1582046972927-3cfb8c2b5f51?w=600&h=400&fit=crop" alt="Segurança Pessoal">
+                </div>
+                <div class="service-detail-content">
+                    <div class="service-detail-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h2>Segurança Pessoal Privada</h2>
+                    <p>Proteção individual e familiar com profissionais altamente qualificados para garantir sua segurança em qualquer situação.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Bodyguards especializados</li>
+                        <li><i class="fas fa-check-circle"></i> Escolta pessoal</li>
+                        <li><i class="fas fa-check-circle"></i> Proteção familiar</li>
+                        <li><i class="fas fa-check-circle"></i> Segurança para eventos</li>
+                        <li><i class="fas fa-check-circle"></i> Análise de riscos personalizada</li>
+                    </ul>
+                    <a href="contato.html" class="btn btn-primary">Solicitar Orçamento</a>
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-detail">
+                <div class="service-detail-image">
+                    <img src="https://images.unsplash.com/photo-1558002038-1091a166be11?w=600&h=400&fit=crop" alt="Monitoramento Eletrônico">
+                </div>
+                <div class="service-detail-content">
+                    <div class="service-detail-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h2>Monitoramento Eletrônico</h2>
+                    <p>Sistemas avançados de CCTV, alarmes e controle de acesso com central de monitoramento operando 24 horas por dia.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Câmeras de alta definição</li>
+                        <li><i class="fas fa-check-circle"></i> Central de monitoramento 24h</li>
+                        <li><i class="fas fa-check-circle"></i> Sistemas de alarme inteligentes</li>
+                        <li><i class="fas fa-check-circle"></i> Controle de acesso biométrico</li>
+                        <li><i class="fas fa-check-circle"></i> Aplicativo para acompanhamento remoto</li>
+                    </ul>
+                    <a href="contato.html" class="btn btn-primary">Solicitar Orçamento</a>
+                </div>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="service-detail">
+                <div class="service-detail-image">
+                    <img src="https://images.unsplash.com/photo-1616432044244-858c6d60c2a6?w=600&h=400&fit=crop" alt="Segurança Transportadora">
+                </div>
+                <div class="service-detail-content">
+                    <div class="service-detail-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h2>Segurança Transportadora</h2>
+                    <p>Escolta especializada para transporte de valores, cargas valiosas e pessoas com máxima segurança e sigilo.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Escolta armada especializada</li>
+                        <li><i class="fas fa-check-circle"></i> Transporte de valores</li>
+                        <li><i class="fas fa-check-circle"></i> Segurança para cargas</li>
+                        <li><i class="fas fa-check-circle"></i> Roteirização segura</li>
+                        <li><i class="fas fa-check-circle"></i> Veículos blindados disponíveis</li>
+                    </ul>
+                    <a href="contato.html" class="btn btn-primary">Solicitar Orçamento</a>
+                </div>
+            </div>
+
+            <!-- Service 5 -->
+            <div class="service-detail">
+                <div class="service-detail-image">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=400&fit=crop" alt="Investigação Particular">
+                </div>
+                <div class="service-detail-content">
+                    <div class="service-detail-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h2>Investigação Particular</h2>
+                    <p>Serviços profissionais de investigação corporativa e pessoal realizados com sigilo absoluto e metodologia científica.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Investigação corporativa</li>
+                        <li><i class="fas fa-check-circle"></i> Due diligence</li>
+                        <li><i class="fas fa-check-circle"></i> Investigação de fraudes</li>
+                        <li><i class="fas fa-check-circle"></i> Monitoramento especializado</li>
+                        <li><i class="fas fa-check-circle"></i> Relatórios detalhados</li>
+                    </ul>
+                    <a href="contato.html" class="btn btn-primary">Solicitar Orçamento</a>
+                </div>
+            </div>
+
+            <!-- Service 6 -->
+            <div class="service-detail">
+                <div class="service-detail-image">
+                    <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&h=400&fit=crop" alt="Consultoria em Segurança">
+                </div>
+                <div class="service-detail-content">
+                    <div class="service-detail-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h2>Consultoria em Segurança</h2>
+                    <p>Análise completa de riscos e desenvolvimento de planos de segurança personalizados para sua necessidade específica.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Avaliação de vulnerabilidades</li>
+                        <li><i class="fas fa-check-circle"></i> Plano de segurança personalizado</li>
+                        <li><i class="fas fa-check-circle"></i> Treinamento de equipes</li>
+                        <li><i class="fas fa-check-circle"></i> Auditoria de segurança</li>
+                        <li><i class="fas fa-check-circle"></i> Compliance regulatório</li>
+                    </ul>
+                    <a href="contato.html" class="btn btn-primary">Solicitar Orçamento</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="service-pricing">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-badge">PLANOS DISPONÍVEIS</span>
+                <h2 class="section-title">Escolha o plano <span class="highlight">ideal</span> para você</h2>
+                <p class="section-description-max">Oferecemos soluções flexíveis que se adaptam às suas necessidades específicas de segurança.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Básico</h3>
+                    <div class="pricing-price">Sob Consulta</div>
+                    <ul class="pricing-features">
+                        <li>Vigilância patrimonial</li>
+                        <li>Controle de acesso básico</li>
+                        <li>Rondas periódicas</li>
+                        <li>Relatórios mensais</li>
+                        <li>Suporte comercial</li>
+                    </ul>
+                    <a href="contato.html" class="btn btn-outline btn-lg">Solicitar Cotação</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <span class="pricing-badge">Mais Popular</span>
+                    <h3>Empresarial</h3>
+                    <div class="pricing-price">Sob Consulta</div>
+                    <ul class="pricing-features">
+                        <li>Tudo do plano Básico</li>
+                        <li>Monitoramento 24 horas</li>
+                        <li>Equipe dedicada</li>
+                        <li>Sistema de CCTV</li>
+                        <li>Gerente de conta exclusivo</li>
+                    </ul>
+                    <a href="contato.html" class="btn btn-primary btn-lg">Solicitar Cotação</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Premium</h3>
+                    <div class="pricing-price">Sob Consulta</div>
+                    <ul class="pricing-features">
+                        <li>Todos os serviços inclusos</li>
+                        <li>Segurança personalizada</li>
+                        <li>Consultoria especializada</li>
+                        <li>Tecnologia de ponta</li>
+                        <li>Suporte prioritário 24/7</li>
+                    </ul>
+                    <a href="contato.html" class="btn btn-outline btn-lg">Solicitar Cotação</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta section-padding">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Pronto para proteger seu patrimônio?</h2>
+                <p>Entre em contato conosco e solicite uma avaliação gratuita das suas necessidades de segurança.</p>
+                <div class="cta-buttons">
+                    <a href="contato.html" class="btn btn-white btn-lg">Solicitar Orçamento</a>
+                    <a href="tel:+551100000000" class="btn btn-outline-white btn-lg"><i class="fas fa-phone"></i> (11) 0000-0000</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="../index.html" class="logo">
+                        <span class="logo-text">GRUPO<span class="highlight">SEVEN</span></span>
+                        <span class="logo-subtitle">SEGURANÇA</span>
+                    </a>
+                    <p>Excelência em segurança privada há mais de 15 anos, protegendo patrimônios e vidas com profissionalismo e dedicação.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="../index.html">Início</a></li>
+                        <li><a href="sobre.html">A Empresa</a></li>
+                        <li><a href="servicos.html">Serviços</a></li>
+                        <li><a href="diferenciais.html">Diferenciais</a></li>
+                        <li><a href="clientes.html">Clientes</a></li>
+                        <li><a href="carreiras.html">Carreiras</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-services">
+                    <h4>Nossos Serviços</h4>
+                    <ul>
+                        <li><a href="servicos.html">Segurança Patrimonial</a></li>
+                        <li><a href="servicos.html">Segurança Pessoal</a></li>
+                        <li><a href="servicos.html">Monitoramento Eletrônico</a></li>
+                        <li><a href="servicos.html">Segurança Transportadora</a></li>
+                        <li><a href="servicos.html">Investigação Particular</a></li>
+                        <li><a href="servicos.html">Consultoria</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Endereço da Empresa, São Paulo - SP</li>
+                        <li><i class="fas fa-phone"></i> (11) 0000-0000</li>
+                        <li><i class="fas fa-envelope"></i> contato@gruposevenseguranca.com.br</li>
+                        <li><i class="fas fa-clock"></i> Atendimento 24 horas</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Grupo Seven Segurança. Todos os direitos reservados.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Política de Privacidade</a>
+                    <a href="#">Termos de Uso</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

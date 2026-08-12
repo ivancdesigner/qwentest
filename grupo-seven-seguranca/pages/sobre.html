@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Empresa | Grupo Seven Segurança</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, rgba(10,22,40,0.9) 0%, rgba(26,54,93,0.85) 100%), url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&h=600&fit=crop') center/cover;
+            padding: 180px 0 100px;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .breadcrumb a {
+            color: var(--accent-color);
+        }
+
+        .about-page-content {
+            padding: 80px 0;
+        }
+
+        .history-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .history-content h2 {
+            font-size: 36px;
+            margin-bottom: 24px;
+        }
+
+        .history-content p {
+            font-size: 16px;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--accent-color);
+        }
+
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+
+        .value-icon i {
+            font-size: 32px;
+            color: var(--primary-color);
+        }
+
+        .value-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .value-card p {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .mission-vision {
+            background: var(--off-white);
+            padding: 80px 0;
+        }
+
+        .mv-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .mv-card {
+            background: var(--white);
+            padding: 50px 40px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .mv-card h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .mv-card h3 i {
+            color: var(--accent-color);
+        }
+
+        .mv-card p {
+            font-size: 16px;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .team-section {
+            padding: 80px 0;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .member-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 4px solid var(--accent-color);
+        }
+
+        .team-member h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .team-member p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        @media (max-width: 1024px) {
+            .history-section,
+            .mv-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .values-grid,
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../index.html" class="logo">
+                    <span class="logo-text">GRUPO<span class="highlight">SEVEN</span></span>
+                    <span class="logo-subtitle">SEGURANÇA</span>
+                </a>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../index.html" class="nav-link">Início</a></li>
+                    <li><a href="sobre.html" class="nav-link active">A Empresa</a></li>
+                    <li><a href="servicos.html" class="nav-link">Serviços</a></li>
+                    <li><a href="diferenciais.html" class="nav-link">Diferenciais</a></li>
+                    <li><a href="clientes.html" class="nav-link">Clientes</a></li>
+                    <li><a href="carreiras.html" class="nav-link">Carreiras</a></li>
+                    <li><a href="contato.html" class="nav-link">Contato</a></li>
+                </ul>
+
+                <div class="header-actions">
+                    <a href="contato.html" class="btn btn-primary">Fale Conosco</a>
+                    <button class="mobile-toggle" id="mobileToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>A Empresa</h1>
+            <div class="breadcrumb">
+                <a href="../index.html">Início</a>
+                <span>/</span>
+                <span>A Empresa</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="about-page-content">
+        <div class="container">
+            <div class="history-section">
+                <div class="history-image">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=500&fit=crop" alt="Sede da empresa" style="border-radius: 8px; box-shadow: var(--shadow-xl);">
+                </div>
+                <div class="history-content">
+                    <span class="section-badge">NOSSA HISTÓRIA</span>
+                    <h2>Excelência em segurança há mais de 15 anos</h2>
+                    <p>O Grupo Seven Segurança foi fundado em 2008 com uma missão clara: oferecer soluções de segurança privada que superem as expectativas dos clientes, combinando tecnologia avançada, profissionais qualificados e atendimento personalizado.</p>
+                    <p>Ao longo dos anos, construímos uma reputação sólida no mercado, tornando-nos referência em segurança patrimonial, pessoal e eletrônica. Nossa trajetória é marcada pelo compromisso inabalável com a qualidade e pela constante busca por inovação.</p>
+                    <p>Hoje, contamos com mais de 1000 profissionais altamente treinados e atendemos mais de 500 clientes em todo o território nacional, sempre mantendo os mais altos padrões de excelência e ética profissional.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="mission-vision">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-badge">NOSSOS PILARES</span>
+                <h2 class="section-title">Missão, Visão e <span class="highlight">Valores</span></h2>
+            </div>
+            
+            <div class="mv-grid">
+                <div class="mv-card">
+                    <h3><i class="fas fa-bullseye"></i> Missão</h3>
+                    <p>Proporcionar tranquilidade e segurança para nossos clientes através de soluções inovadoras e personalizadas, executadas por profissionais altamente qualificados, sempre atuando com ética, responsabilidade e compromisso com a excelência.</p>
+                </div>
+                <div class="mv-card">
+                    <h3><i class="fas fa-eye"></i> Visão</h3>
+                    <p>Ser reconhecida como a empresa líder em segurança privada no Brasil, referência em inovação tecnológica, qualidade de serviços e satisfação dos clientes, mantendo um crescimento sustentável e responsável.</p>
+                </div>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Segurança</h3>
+                    <p>Garantir a proteção máxima de nossos clientes, colaboradores e parceiros em todas as operações.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Ética</h3>
+                    <p>Agir com transparência, honestidade e integridade em todas as nossas relações.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Excelência</h3>
+                    <p>Buscar constantemente a melhoria contínua e a superação das expectativas.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Respeito</h3>
+                    <p>Valorizar a diversidade e tratar todos com dignidade e consideração.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Inovação</h3>
+                    <p>Investir em tecnologia e metodologias modernas para oferecer as melhores soluções.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Compromisso</h3>
+                    <p>Dedicar-se integralmente ao sucesso e à satisfação de nossos clientes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-badge">NOSSA EQUIPE</span>
+                <h2 class="section-title">Liderança <span class="highlight">Executiva</span></h2>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&h=300&fit=crop" alt="CEO" class="member-image">
+                    <h4>Carlos Eduardo Silva</h4>
+                    <p>CEO & Fundador</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&h=300&fit=crop" alt="Diretora Operacional" class="member-image">
+                    <h4>Mariana Costa</h4>
+                    <p>Diretora Operacional</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300&h=300&fit=crop" alt="Diretor Financeiro" class="member-image">
+                    <h4>Roberto Almeida</h4>
+                    <p>Diretor Financeiro</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop" alt="Diretor de RH" class="member-image">
+                    <h4>Fernando Santos</h4>
+                    <p>Diretor de RH</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta section-padding">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Quer saber mais sobre nossa história?</h2>
+                <p>Entre em contato conosco e agende uma visita à nossa sede.</p>
+                <div class="cta-buttons">
+                    <a href="contato.html" class="btn btn-white btn-lg">Fale Conosco</a>
+                    <a href="tel:+551100000000" class="btn btn-outline-white btn-lg"><i class="fas fa-phone"></i> (11) 0000-0000</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="../index.html" class="logo">
+                        <span class="logo-text">GRUPO<span class="highlight">SEVEN</span></span>
+                        <span class="logo-subtitle">SEGURANÇA</span>
+                    </a>
+                    <p>Excelência em segurança privada há mais de 15 anos, protegendo patrimônios e vidas com profissionalismo e dedicação.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="../index.html">Início</a></li>
+                        <li><a href="sobre.html">A Empresa</a></li>
+                        <li><a href="servicos.html">Serviços</a></li>
+                        <li><a href="diferenciais.html">Diferenciais</a></li>
+                        <li><a href="clientes.html">Clientes</a></li>
+                        <li><a href="carreiras.html">Carreiras</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-services">
+                    <h4>Nossos Serviços</h4>
+                    <ul>
+                        <li><a href="servicos.html">Segurança Patrimonial</a></li>
+                        <li><a href="servicos.html">Segurança Pessoal</a></li>
+                        <li><a href="servicos.html">Monitoramento Eletrônico</a></li>
+                        <li><a href="servicos.html">Segurança Transportadora</a></li>
+                        <li><a href="servicos.html">Investigação Particular</a></li>
+                        <li><a href="servicos.html">Consultoria</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Endereço da Empresa, São Paulo - SP</li>
+                        <li><i class="fas fa-phone"></i> (11) 0000-0000</li>
+                        <li><i class="fas fa-envelope"></i> contato@gruposevenseguranca.com.br</li>
+                        <li><i class="fas fa-clock"></i> Atendimento 24 horas</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Grupo Seven Segurança. Todos os direitos reservados.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Política de Privacidade</a>
+                    <a href="#">Termos de Uso</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
