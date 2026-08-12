@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carreiras | Grupo Seven Segurança</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header { background: linear-gradient(135deg, rgba(10,22,40,0.9) 0%, rgba(26,54,93,0.85) 100%), url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1920&h=600&fit=crop') center/cover; padding: 180px 0 100px; text-align: center; color: var(--white); }
+        .page-header h1 { font-size: 48px; color: var(--white); margin-bottom: 20px; }
+        .breadcrumb { display: flex; justify-content: center; gap: 10px; font-size: 14px; color: rgba(255,255,255,0.7); }
+        .breadcrumb a { color: var(--accent-color); }
+        .careers-section { padding: 80px 0; }
+        .benefits-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 60px; }
+        .benefit-card { text-align: center; padding: 40px 30px; background: var(--white); border-radius: 12px; box-shadow: var(--shadow-md); transition: var(--transition); border: 1px solid var(--border-color); }
+        .benefit-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-xl); border-color: var(--accent-color); }
+        .benefit-icon { width: 80px; height: 80px; background: var(--gradient-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; }
+        .benefit-icon i { font-size: 32px; color: var(--primary-color); }
+        .benefit-card h3 { font-family: 'Montserrat', sans-serif; font-size: 18px; margin-bottom: 12px; }
+        .benefit-card p { font-size: 14px; color: var(--text-light); line-height: 1.6; }
+        .vacancies-section { background: var(--off-white); padding: 80px 0; }
+        .vacancy-card { background: var(--white); padding: 30px; border-radius: 12px; margin-bottom: 20px; box-shadow: var(--shadow-sm); display: flex; justify-content: space-between; align-items: center; transition: var(--transition); border-left: 4px solid var(--accent-color); }
+        .vacancy-card:hover { box-shadow: var(--shadow-md); }
+        .vacancy-info h3 { font-family: 'Montserrat', sans-serif; font-size: 20px; margin-bottom: 8px; }
+        .vacancy-meta { display: flex; gap: 20px; font-size: 14px; color: var(--text-muted); }
+        .vacancy-meta span { display: flex; align-items: center; gap: 6px; }
+        @media (max-width: 1024px) { .benefits-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .benefits-grid { grid-template-columns: 1fr; } .page-header h1 { font-size: 36px; } .vacancy-card { flex-direction: column; gap: 20px; text-align: center; } .vacancy-meta { justify-content: center; } }
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../index.html" class="logo"><span class="logo-text">GRUPO<span class="highlight">SEVEN</span></span><span class="logo-subtitle">SEGURANÇA</span></a>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../index.html" class="nav-link">Início</a></li>
+                    <li><a href="sobre.html" class="nav-link">A Empresa</a></li>
+                    <li><a href="servicos.html" class="nav-link">Serviços</a></li>
+                    <li><a href="diferenciais.html" class="nav-link">Diferenciais</a></li>
+                    <li><a href="clientes.html" class="nav-link">Clientes</a></li>
+                    <li><a href="carreiras.html" class="nav-link active">Carreiras</a></li>
+                    <li><a href="contato.html" class="nav-link">Contato</a></li>
+                </ul>
+                <div class="header-actions">
+                    <a href="contato.html" class="btn btn-primary">Fale Conosco</a>
+                    <button class="mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Trabalhe Conosco</h1>
+            <div class="breadcrumb"><a href="../index.html">Início</a><span>/</span><span>Carreiras</span></div>
+        </div>
+    </section>
+
+    <section class="careers-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-badge">BENEFÍCIOS</span>
+                <h2 class="section-title">Por que fazer parte do <span class="highlight">nosso time</span></h2>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card"><div class="benefit-icon"><i class="fas fa-heart"></i></div><h3>Plano de Saúde</h3><p>Assistência médica completa para você e sua família.</p></div>
+                <div class="benefit-card"><div class="benefit-icon"><i class="fas fa-graduation-cap"></i></div><h3>Treinamentos</h3><p>Capacitação contínua e certificações especializadas.</p></div>
+                <div class="benefit-card"><div class="benefit-icon"><i class="fas fa-chart-line"></i></div><h3>Plano de Carreira</h3><p>Oportunidades reais de crescimento profissional.</p></div>
+                <div class="benefit-card"><div class="benefit-icon"><i class="fas fa-wallet"></i></div><h3>Salário Competitivo</h3><p>Remuneração acima da média do mercado.</p></div>
+                <div class="benefit-card"><div class="benefit-icon"><i class="fas fa-utensils"></i></div><h3>Vale Alimentação</h3><p>Benefício alimentar para todos os colaboradores.</p></div>
+                <div class="benefit-card"><div class="benefit-icon"><i class="fas fa-bus"></i></div><h3>Vale Transporte</h3><p>Auxílio transporte ou fretado disponível.</p></div>
+                <div class="benefit-card"><div class="benefit-icon"><i class="fas fa-shield-alt"></i></div><h3>Seguro de Vida</h3><p>Cobertura completa em seguro de vida em grupo.</p></div>
+                <div class="benefit-card"><div class="benefit-icon"><i class="fas fa-trophy"></i></div><h3>Bônus por Performance</h3><p>Programa de premiação por resultados.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="vacancies-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-badge">VAGAS ABERTAS</span>
+                <h2 class="section-title">Oportunidades <span class="highlight">disponíveis</span></h2>
+            </div>
+            <div style="max-width:800px;margin:60px auto 0;">
+                <div class="vacancy-card">
+                    <div class="vacancy-info">
+                        <h3>Vigilante Patrimonial</h3>
+                        <div class="vacancy-meta"><span><i class="fas fa-map-marker-alt"></i> São Paulo - SP</span><span><i class="fas fa-clock"></i> Escala 12x36</span><span><i class="fas fa-briefcase"></i> Efetivo</span></div>
+                    </div>
+                    <a href="contato.html" class="btn btn-primary">Candidatar-se</a>
+                </div>
+                <div class="vacancy-card">
+                    <div class="vacancy-info">
+                        <h3>Agente de Segurança Pessoal</h3>
+                        <div class="vacancy-meta"><span><i class="fas fa-map-marker-alt"></i> São Paulo - SP</span><span><i class="fas fa-clock"></i> Escala Variável</span><span><i class="fas fa-briefcase"></i> Efetivo</span></div>
+                    </div>
+                    <a href="contato.html" class="btn btn-primary">Candidatar-se</a>
+                </div>
+                <div class="vacancy-card">
+                    <div class="vacancy-info">
+                        <h3>Operador de Monitoramento</h3>
+                        <div class="vacancy-meta"><span><i class="fas fa-map-marker-alt"></i> Central - SP</span><span><i class="fas fa-clock"></i> Escala 6x1</span><span><i class="fas fa-briefcase"></i> Efetivo</span></div>
+                    </div>
+                    <a href="contato.html" class="btn btn-primary">Candidatar-se</a>
+                </div>
+                <div class="vacancy-card">
+                    <div class="vacancy-info">
+                        <h3>Supervisor de Segurança</h3>
+                        <div class="vacancy-meta"><span><i class="fas fa-map-marker-alt"></i> Grande SP</span><span><i class="fas fa-clock"></i> Administrativo</span><span><i class="fas fa-briefcase"></i> Efetivo</span></div>
+                    </div>
+                    <a href="contato.html" class="btn btn-primary">Candidatar-se</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta section-padding">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Faça parte do nosso time</h2>
+                <p>Envie seu currículo e venha construir uma carreira de sucesso conosco.</p>
+                <div class="cta-buttons">
+                    <a href="contato.html" class="btn btn-white btn-lg">Enviar Currículo</a>
+                    <a href="tel:+551100000000" class="btn btn-outline-white btn-lg"><i class="fas fa-phone"></i> (11) 0000-0000</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="../index.html" class="logo"><span class="logo-text">GRUPO<span class="highlight">SEVEN</span></span><span class="logo-subtitle">SEGURANÇA</span></a>
+                    <p>Excelência em segurança privada há mais de 15 anos.</p>
+                    <div class="social-links"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div>
+                </div>
+                <div class="footer-links"><h4>Links Rápidos</h4><ul><li><a href="../index.html">Início</a></li><li><a href="sobre.html">A Empresa</a></li><li><a href="servicos.html">Serviços</a></li><li><a href="diferenciais.html">Diferenciais</a></li><li><a href="clientes.html">Clientes</a></li><li><a href="carreiras.html">Carreiras</a></li></ul></div>
+                <div class="footer-services"><h4>Nossos Serviços</h4><ul><li><a href="servicos.html">Segurança Patrimonial</a></li><li><a href="servicos.html">Segurança Pessoal</a></li><li><a href="servicos.html">Monitoramento Eletrônico</a></li><li><a href="servicos.html">Consultoria</a></li></ul></div>
+                <div class="footer-contact"><h4>Contato</h4><ul><li><i class="fas fa-map-marker-alt"></i> São Paulo - SP</li><li><i class="fas fa-phone"></i> (11) 0000-0000</li><li><i class="fas fa-envelope"></i> contato@gruposevenseguranca.com.br</li><li><i class="fas fa-clock"></i> Atendimento 24 horas</li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2024 Grupo Seven Segurança. Todos os direitos reservados.</p><div class="footer-bottom-links"><a href="#">Política de Privacidade</a><a href="#">Termos de Uso</a></div></div>
+        </div>
+    </footer>
+    <script src="../js/main.js"></script>
+</body>
+</html>
